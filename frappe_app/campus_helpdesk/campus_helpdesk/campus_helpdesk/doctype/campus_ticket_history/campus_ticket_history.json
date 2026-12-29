@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket",
+  "from_status",
+  "to_status",
+  "note",
+  "changed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket",
+   "label": "Ticket",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "options": "HD Ticket",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "from_status",
+   "label": "From Status",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_status",
+   "label": "To Status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "note",
+   "label": "Resolution Note",
+   "fieldtype": "Small Text",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "changed_at",
+   "label": "Changed At",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Campus Helpdesk",
+ "name": "Campus Ticket History",
+ "naming_rule": "Random",
+ "autoname": "hash",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Agent",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": []
+}

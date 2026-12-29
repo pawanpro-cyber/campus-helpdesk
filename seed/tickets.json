@@ -1,0 +1,6 @@
+[
+  {"title": "LMS quiz page stays blank", "description": "The week 6 quiz shows a white page in two browsers.", "category": "Learning Portal", "requester_email": "asha.student@example.edu", "status": "Open"},
+  {"title": "Cannot sign in to staff email", "description": "Password is rejected since this morning.", "category": "Email Account", "requester_email": "r.mehta@example.edu", "status": "In Progress"},
+  {"title": "MATLAB licence error in Lab 2", "description": "PC 14 reports an expired licence on start.", "category": "Software Installation", "requester_email": "lab.assistant@example.edu", "status": "Resolved", "note": "Licence file renewed and tested on PC 14."},
+  {"title": "Fee receipt download fails", "description": "Download button returns an error message.", "category": "Student Portal", "requester_email": "imran.student@example.edu", "status": "Open"}
+]
