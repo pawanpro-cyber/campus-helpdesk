@@ -49,12 +49,24 @@ Inside the container:
     ./env/bin/pip install -e apps/campus_helpdesk
     printf '\ncampus_helpdesk\n' >> sites/apps.txt
     bench --site helpdesk.localhost install-app campus_helpdesk
-    bench --site helpdesk.localhost set-config -p mute_emails 1
-    bench --site helpdesk.localhost execute campus_helpdesk.setup.run
-    bench --site helpdesk.localhost execute campus_helpdesk.setup.create_api_user
     exit
 
 Then `docker compose restart frappe`.
+
+Configure the status, categories and API user
+
+Log in to http://helpdesk.localhost:8000/app as Administrator.
+
+- HD Ticket Status (/app/hd-ticket-status) -> Add: label In Progress, category Open, enabled. Category Open keeps the SLA clock running.
+- HD Ticket Type (/app/hd-ticket-type) -> Add each of these, spelled exactly: Learning Portal, Email Account, Software Installation, Student Portal, Other Software. These are the categories (the ticket's ticket_type).
+- User (/app/user) -> Add: email campus.api@example.edu, first name Campus API, untick Send Welcome Email, save. Then tick the role Agent and save.
+- HD Agent (/app/hd-agent) -> Add: user campus.api@example.edu, agent name Campus API, save. Skip this if the     agent record already exists.
+- Open the user again, find API Access (it may be under Settings) and click Generate Keys. Copy the API Secret at once and the API Key, for section 3.
+
+Shortcuts (run inside the container) instead of the steps above:
+
+bench --site helpdesk.localhost execute campus_helpdesk.setup.run              # steps 1-2
+bench --site helpdesk.localhost execute campus_helpdesk.setup.create_api_user  # steps 3-5
 
 What this configures:
 
@@ -98,18 +110,17 @@ API tests (no Frappe needed): `python -m pytest backend/tests`
 
 ## Manual verification checklist
 
-- [ ] Submit an empty form: each field shows an error.
-- [ ] Enter the email `abc@`: it is rejected.
-- [ ] Create a valid ticket: it appears first in the list with status Open.
-- [ ] Filter by status Open and by its category: it is still listed. Pick another category: it is not.
-- [ ] On the Open ticket choose **Resolved** and update: "Invalid transition".
-- [ ] Choose In Progress and update.
-- [ ] Choose Resolved, leave the note as spaces, update: "A resolution note is required".
-- [ ] Enter a note and update: status is Resolved.
-- [ ] History shows three entries with times, and the note on the last one.
-- [ ] Restart the Python API and reload the page: the history is still there.
-- [ ] In Helpdesk, open the same HD Ticket and the Campus Ticket History list: they match.
-- [ ] Browser developer tools, Network tab: requests go only to `localhost:5173/api/...`.
+- Submit an empty form: each field shows an error.
+- Enter the email `abc@`: it is rejected.
+- Create a valid ticket: it appears first in the list with status Open.
+- Filter by status Open and by its category: it is still listed. Pick another category: it is not.
+- On the Open ticket choose **Resolved** and update: "Invalid transition".
+- Choose In Progress and update.
+- Choose Resolved, leave the note as spaces, update: "A resolution note is required".
+- Enter a note and update: status is Resolved.
+- History shows three entries with times, and the note on the last one.
+- Restart the Python API and reload the page: the history is still there.
+- In Helpdesk, open the same HD Ticket and the Campus Ticket History list: they match.
 
 ### Failure test (status and history stay together)
 

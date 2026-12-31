@@ -2,7 +2,13 @@
 
 Tool: Claude.
 
-## 1. Programming: Frappe integration errors
+## 1. Programming: integrating the Python API with Frappe
+
+Claude guided the integration: `backend/frappe_client.py` calls Frappe's REST API
+with a token, and the extension method in `api.py` saves status and history together.
+It also helped in fixing two errors found while running it.
+
+## 2. Programming: Frappe integration errors
 
 **Prompt:** I pasted the traceback from `create_api_user`
 (`MandatoryError: HD Agent ... agent_name`).
@@ -15,7 +21,7 @@ Tool: Claude.
 ticket 0002 went Open -> In Progress -> Resolved; a forced history failure
 left ticket 0003 Open with one history entry.
 
-## 2. Other task: setup instructions
+## 3. Other task: setup instructions
 
 **Prompt:** "How to execute it locally?"
 
@@ -26,6 +32,9 @@ MariaDB 10.8 to 11.8, and the app is appended to `apps.txt` (`docker/`, `README.
 the app connected to it.
 
 ## Where my judgment changed the outcome
+Claude suggested scripts for the status, categories and API user on setup
+I configured them by hand in the Frappe admin instead (`README.md`, section 2).
+Verified: created a ticket and moved it to Resolved on that setup.
 
 Claude suggested one small UI fix. I asked to include other UI changes as well,
 so status labels, readable dates and cleaner descriptions were added
