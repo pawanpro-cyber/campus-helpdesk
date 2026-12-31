@@ -79,6 +79,8 @@ class FrappeClient:
         return [to_ticket(row) for row in rows]
 
     def get_ticket(self, ticket_id):
+        if not str(ticket_id).isdigit():                  
+            raise ApiError("Ticket not found.", 404)
         row = self._call("GET", f"/api/resource/HD Ticket/{ticket_id}")["data"]
         return {**to_ticket(row), "description": html_to_text(row.get("description"))}
 

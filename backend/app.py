@@ -47,11 +47,11 @@ def create_app(frappe_client):
         ticket_id = frappe_client.create_ticket(ticket)
         return jsonify(id=ticket_id), 201
 
-    @app.get("/api/tickets/<int:ticket_id>")
+    @app.get("/api/tickets/<ticket_id>")
     def get_ticket(ticket_id):
         return jsonify(full_ticket(ticket_id))
 
-    @app.post("/api/tickets/<int:ticket_id>/status")
+    @app.post("/api/tickets/<ticket_id>/status")
     def change_status(ticket_id):
         data = json_body()
         current = frappe_client.get_ticket(ticket_id)["status"]

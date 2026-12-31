@@ -55,7 +55,7 @@ def create_api_user():
     user.add_roles("Agent")
 
     if not frappe.db.exists("HD Agent", {"user": API_USER}):
-        frappe.get_doc({"doctype": "HD Agent", "user": API_USER}).insert()
+        frappe.get_doc({"doctype": "HD Agent", "user": API_USER, "agent_name": "Campus API"}).insert()
 
     user.reload()
     api_secret = frappe.generate_hash(length=32)

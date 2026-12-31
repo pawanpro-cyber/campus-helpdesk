@@ -6,35 +6,40 @@ Students and staff report software problems. Support moves them Open -> In Progr
 
 ## Versions
 
-Fill in the right-hand column from your own machine (`bench version` and
-`sh scripts/record_versions.sh`, run inside `frappe-bench`).
+Versions this was run with (Windows host, 31 December 2026):
 
-| Component | Target | Actually used (tag + commit) |
+| Component | Version | Commit |
 |---|---|---|
-| Frappe | branch `version-16` | TODO |
-| Helpdesk | branch `version-16` (16.4.0) | TODO |
-| Telephony | upstream default | TODO |
-| Python API | Flask 3.1.3, requests 2.34.2 | TODO: Python version |
-| UI | React 19, Vite 6 | TODO: Node version |
+| Frappe | v16.69.0 | 80f0e49c02dae61fb1f7c7c86b5794c85150f2ab |
+| Helpdesk | v16.4.0 | 251c77ee432d943c5bba371a517c7b3c858e8346 |
+| Telephony | untagged | ce3eed5283b4145c4d9fd9e79f3fc24aff0a5896 |
 
-For a repeatable setup, use the recorded tags instead of the branch names and commit `frontend/package-lock.json`.
+- Containers: `frappe/bench@sha256:e547017b6578b783c9ed040f3b57e5858e68ebf0270d72bec4f1e4d457a293bc`
+  (Python 3.14.11, Node 24.24.0), MariaDB 11.8, redis:alpine
+- Host: Docker 29.10.2, Compose v5.8.1, Python 3.14.11, Node 26.15.1, npm 11.21.3
+- Python packages: see `backend/requirements.txt`. UI packages: see `frontend/package-lock.json`.
+
+`docker/init.sh` follows the `version-16` branches, so a later install may get newer commits.
 
 ## 1. Start Frappe Helpdesk
 
-Needs Docker with Compose, and git.
+Needs Docker Desktop (Compose v2) and Git. The files in `docker/` are the upstream Helpdesk
+development files, changed to Frappe and Helpdesk `version-16` and MariaDB 11.8.
 
-1. In a new folder outside this repository, download `docker/docker-compose.yml` and
-   `docker/init.sh` from the `develop` branch of https://github.com/frappe/helpdesk.
-2. Edit `init.sh`: set the Frappe branch in `bench init` to `version-16`, and add or change
-   `--branch version-16` on `bench get-app helpdesk`. Frappe 16 needs Python 3.14 and Node 24.
-3. `docker compose up -d`, then `docker compose logs -f frappe` until bench has started.
-4. Open http://helpdesk.localhost:8000/helpdesk (local demo login `Administrator` / `admin`).
+    cd docker
+    docker compose up -d
+    docker compose logs -f frappe     # first start takes a long time; Ctrl+C closes the log only
+
+Then open http://helpdesk.localhost:8000/helpdesk (local demo login `Administrator` / `admin`).
+
+Use `docker compose stop` and `docker compose start` to pause and resume. Do not use
+`docker compose down`: the bench lives inside the container and would be rebuilt, losing tickets.
 
 ## 2. Install the extension and configure
 
-From the folder holding `docker-compose.yml` (replace `/path/to/repo`):
+From the `docker` folder:
 
-    docker compose cp /path/to/repo/frappe_app/campus_helpdesk frappe:/home/frappe/frappe-bench/apps/
+    docker compose cp ../frappe_app/campus_helpdesk frappe:/home/frappe/frappe-bench/apps/
     docker compose exec -u root frappe chown -R frappe:frappe /home/frappe/frappe-bench/apps/campus_helpdesk
     docker compose exec frappe bash
 
@@ -42,7 +47,7 @@ Inside the container:
 
     cd /home/frappe/frappe-bench
     ./env/bin/pip install -e apps/campus_helpdesk
-    ls -1 apps > sites/apps.txt
+    printf '\ncampus_helpdesk\n' >> sites/apps.txt
     bench --site helpdesk.localhost install-app campus_helpdesk
     bench --site helpdesk.localhost set-config -p mute_emails 1
     bench --site helpdesk.localhost execute campus_helpdesk.setup.run
