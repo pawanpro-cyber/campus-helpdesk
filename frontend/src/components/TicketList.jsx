@@ -26,7 +26,7 @@ export default function TicketList({ tickets, options, filters, onFilter, select
           <li key={t.id}>
             <button className={t.id === selectedId ? "selected" : ""} onClick={() => onSelect(t.id)}>
               <strong>#{t.id} {t.title}</strong>
-              <span>{t.status} · {t.category} · {t.created_at?.slice(0, 16)}</span>
+              <span>{t.status} · {t.category || "No category"} · {t.created_at?.slice(0, 16)}</span>
             </button>
           </li>
         ))}

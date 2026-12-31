@@ -1,33 +1,32 @@
 # AI usage
 
-AI tool used: Claude (Anthropic). Claude wrote the first version of the code and documentation.
-Lines marked TODO must be completed with what I actually did.
+Tool: Claude.
 
-## 1. Programming: keeping status and history consistent
+## 1. Programming: Frappe integration errors
 
-**Representative prompt:** "Help me code this assignment at graduation level using generic methods."
-(followed by the assignment brief)
+**Prompt:** I pasted the traceback from `create_api_user`
+(`MandatoryError: HD Agent ... agent_name`).
 
-**What the AI produced:** a small Frappe app whose `change_status` method locks the ticket and writes
-status and history in one transaction, instead of two separate REST calls from Python.
-Code: `frappe_app/campus_helpdesk/campus_helpdesk/api.py`, `backend/frappe_client.py`.
+**Accepted:** adding `agent_name` in `setup.py`. Later, opening ticket `0001` returned
+"Ticket not found", so ticket IDs were changed from numbers to text
+(`backend/app.py`, `backend/frappe_client.py`).
 
-**What I accepted, changed or rejected:** TODO
-
-**Verification:** TODO (run the failure test in the README and record the ticket number and result).
-Before handover, the AI ran the Python tests and a browser flow against a stand-in for Frappe,
-not against a real Helpdesk.
+**Verified:** the API key was created; `/api/tickets/0001` returned the ticket;
+ticket 0002 went Open -> In Progress -> Resolved; a forced history failure
+left ticket 0003 Open with one history entry.
 
 ## 2. Other task: setup instructions
 
-**Representative prompt:** TODO (the prompt you use to fix or clarify the README while installing)
+**Prompt:** "How to execute it locally?"
 
-**What the AI produced:** setup steps in `README.md`, sections 1 and 2.
+**Changed from the upstream files:** Frappe and Helpdesk to `version-16`,
+MariaDB 10.8 to 11.8, and the app is appended to `apps.txt` (`docker/`, `README.md`).
 
-**What I accepted, changed or rejected:** TODO (which steps failed or needed changing on your machine)
-
-**Verification:** TODO (follow the README from a fresh clone and record the outcome)
+**Verified:** checked Python 3.14 and Node 24 in the image; Helpdesk started and
+the app connected to it.
 
 ## Where my judgment changed the outcome
 
-TODO: one concrete case. Say what the AI suggested, what you decided instead and why.
+Claude suggested one small UI fix. I asked to include other UI changes as well,
+so status labels, readable dates and cleaner descriptions were added
+(`frontend/src`).
